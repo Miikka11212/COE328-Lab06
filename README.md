@@ -32,31 +32,11 @@ The final top level is `schematics/alu_system.bdf`, previously `fullVER1.bdf`. T
 | `rtl/nibble_join.vhd` | `comb` | Join four nibbles into a 16-bit bus |
 | `rtl/control_split.vhd` | `split` | Split a 4-bit control bus |
 
-## Open in Quartus
-
-Open **`alu_system.qpf`** in Quartus II. The original project used **13.0 SP1** and targets a Cyclone II device. All source and waveform paths are relative to the repository.
-
-From a shell with the matching Quartus tools available:
-
-```text
-quartus_sh --flow compile alu_system
-```
+## Board notes
 
 The original final schematic's wiring and existing connected-port pin assignments are retained. Stale assignments to the absent `Q` output were removed and the `EN` assignment now matches the top-level `en` name. **`alures` had no explicit pin assignment in the original project; assign it for your board before programming.** A Quartus fit, timing closure, and physical board operation have not been verified as part of this cleanup.
 
-## Run the simulation tests
-
-Install Python 3 and [GHDL](https://github.com/ghdl/ghdl/releases), then run:
-
-```text
-python scripts/test.py
-```
-
-If GHDL is not on your PATH:
-
-```text
-python scripts/test.py --ghdl C:/path/to/ghdl/bin/ghdl.exe
-```
+## Simulation coverage
 
 The runner compiles all 12 VHDL modules into a fresh temporary library using standard IEEE packages, then runs three benches:
 
