@@ -1,0 +1,26 @@
+# Quartus databases, generated programming files, and simulator output
+db/
+incremental_db/
+output_files/
+atom_netlists/
+simulation/
+build/
+*.qws
+*.qdf
+*.rpt
+*.summary
+*.sof
+*.pof
+*.jdi
+*.smsg
+*.bak
+*.temp
+*.wlf
+*.vcd
+transcript
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*~
+__pycache__/
